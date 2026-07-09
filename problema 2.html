@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelos Macroeconómicos - Determinantes paso a paso</title>
+    <!-- MathJax para renderizar LaTeX -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async>
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        h1,
+        h2,
+        h3 {
+            color: #0d6efd;
+        }
+        h1 {
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        h2 {
+            margin-top: 35px;
+            border-left: 6px solid #0d6efd;
+            padding-left: 15px;
+            background-color: #e9ecef;
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        h3 {
+            margin-top: 25px;
+            color: #495057;
+        }
+        .card {
+            background-color: #f1f3f5;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 5px solid #0d6efd;
+            margin: 20px 0;
+        }
+        .step {
+            background-color: #ffffff;
+            padding: 12px 18px;
+            margin: 12px 0;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid #dee2e6;
+        }
+        .step strong {
+            color: #0d6efd;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th,
+        td {
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #e9ecef;
+        }
+        .math-block {
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        .tag {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+            padding-top: 20px;
+            font-size: 0.95rem;
+        }
+        .respuesta-box {
+            background-color: #d1e7dd;
+            border-left: 6px solid #198754;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Modelos A y B: Sistemas y Determinantes paso a paso</h1>
+        <p style="text-align: center; font-size: 1.1rem;">Análisis completo de los modelos macroeconómicos con expansión de determinantes e interpretación económica.</p>
+        
+        <!-- ============================================================ -->
+        <!--                      MODELO A                                 -->
+        <!-- ============================================================ -->
+        <h2>🔷 Modelo A (Corto plazo / Keynesiano con rigidez nominal)</h2>
+        
+        <h3>1. Sistema de ecuaciones</h3>
+        <p>El sistema matricial es $A \cdot X = B \cdot Z$, donde $X = [dY^T, di, dN^T, dP]^T$ y $Z = [dAD, d\pi, dM, dW]^T$.</p>
+        <div class="math-block">
+            \[
+            \begin{bmatrix} 
+            1 - c & -I' & 0 & 0 \\ 
+            L_y & L_i & 0 & M/P^2 \\ 
+            0 & 0 & 1 & N^{d'} \left( \frac{W}{P^2} \right) \\ 
+            1 & 0 & -F' & 0 
+            \end{bmatrix} 
+            \begin{bmatrix} 
+            dY^T \\ di \\ dN^T \\ dP 
+            \end{bmatrix} 
+            = 
+            \begin{bmatrix} 
+            1 & I'_{\pi} & 0 & 0 \\ 
+            0 & 0 & 1/P & 0 \\ 
+            0 & 0 & 0 & N^{d'} / P \\ 
+            0 & 0 & 0 & 0 
+            \end{bmatrix} 
+            \begin{bmatrix} 
+            dAD \\ d\pi \\ dM \\ dW 
+            \end{bmatrix}
+            \]
+        </div>
+        <p>Desarrollando las ecuaciones:</p>
+        <ol>
+            <li>$(1-c)dY^T - I' di = dAD + I'_{\pi} d\pi$</li>
+            <li>$L_y dY^T + L_i di + \frac{M}{P^2} dP = \frac{1}{P} dM$</li>
+            <li>$dN^T + N^{d'} \frac{W}{P^2} dP = \frac{N^{d'}}{P} dW$</li>
+            <li>$dY^T - F' dN^T = 0$</li>
+        </ol>
+        
+        <h3>2. Cálculo del determinante $\Delta_A$ (paso a paso)</h3>
+        <p>Denotamos la matriz del lado izquierdo como $A_A$:</p>
+        <div class="math-block">
+            \[
+            A_A = \begin{bmatrix}
+            a & b & 0 & 0 \\
+            g & h & 0 & j \\
+            0 & 0 & 1 & n \\
+            1 & 0 & -F' & 0
+            \end{bmatrix}
+            \quad \text{donde } 
+            \begin{array}{l}
+            a = 1-c,\; b = -I',\; j = M/P^2,\\
+            g = L_y,\; h = L_i,\; n = N^{d'}W/P^2.
+            \end{array}
+            \]
+        </div>
+        
+        <div class="step">
+            <strong>Paso 1:</strong> Expandimos por la primera fila (filas 1, columnas 1 y 2).<br>
+            \[
+            \Delta_A = a \cdot \det(M_{11}) - b \cdot \det(M_{12})
+            \]
+            donde $M_{11}$ y $M_{12}$ son los menores asociados.
+        </div>
+        
+        <div class="step">
+            <strong>Paso 2:</strong> Calculamos $\det(M_{11})$ eliminando fila 1 y columna 1:
+            \[
+            M_{11} = \begin{bmatrix} h & 0 & j \\ 0 & 1 & n \\ 0 & -F' & 0 \end{bmatrix}
+            \]
+            \[
+            \det(M_{11}) = h \cdot (1\cdot 0 - n\cdot (-F')) + j \cdot (0\cdot (-F') - 1\cdot 0) = h \cdot (n F') = h F' n.
+            \]
+            Por tanto, $\det(M_{11}) = L_i F' N^{d'} \frac{W}{P^2}$.
+        </div>
+        
+        <div class="step">
+            <strong>Paso 3:</strong> Calculamos $\det(M_{12})$ eliminando fila 1 y columna 2:
+            \[
+            M_{12} = \begin{bmatrix} g & 0 & j \\ 0 & 1 & n \\ 1 & -F' & 0 \end{bmatrix}
+            \]
+            \[
+            \det(M_{12}) = g \cdot (1\cdot 0 - n\cdot (-F')) + j \cdot (0\cdot (-F') - 1\cdot 1) = g \cdot (n F') - j.
+            \]
+            Por tanto, $\det(M_{12}) = L_y F' N^{d'} \frac{W}{P^2} - \frac{M}{P^2}$.
+        </div>
+        
+        <div class="step">
+            <strong>Paso 4:</strong> Sustituimos en la expansión:
+            \[
+            \Delta_A = (1-c) \cdot \left( L_i F' N^{d'} \frac{W}{P^2} \right) - (-I') \cdot \left( L_y F' N^{d'} \frac{W}{P^2} - \frac{M}{P^2} \right)
+            \]
+            \[
+            \Delta_A = (1-c)L_i F' N^{d'} \frac{W}{P^2} + I' L_y F' N^{d'} \frac{W}{P^2} - I' \frac{M}{P^2}
+            \]
+            <p style="margin-top: 10px;"><span class="tag">Resultado</span></p>
+            \[
+            \boxed{\Delta_A = (1-c)L_i F'N^{d'} \left( \frac{W}{P^2} \right) - I' \frac{M}{P^2} + I'L_y F'N^{d'} \left( \frac{W}{P^2} \right)}
+            \]
+            <p style="margin-top: 5px;">✅ Coincide exactamente con el determinante proporcionado para el Modelo A.</p>
+        </div>
+        
+        <!-- ============================================================ -->
+        <!--                      MODELO B                                 -->
+        <!-- ============================================================ -->
+        <h2>🔶 Modelo B (Largo plazo / Clásico con salarios flexibles)</h2>
+        
+        <div class="warning">
+            <strong>⚠️ Nota sobre la consistencia:</strong> En el enunciado, la matriz del lado izquierdo es $5 \times 5$, pero la del lado derecho se muestra como $4 \times 4$. Para que el sistema sea consistente, la matriz del lado derecho debe ser de $5 \times 4$ (las filas 3, 4 y 5 son ceros). Asumimos esta corrección para el análisis.
+        </div>
+        
+        <h3>1. Sistema de ecuaciones</h3>
+        <p>La variable endógena es $X = [dY^T, di, dN^T, d(P), dP]^T$. El sistema es $A_B \cdot X = B_B \cdot Z$.</p>
+        <div class="math-block">
+            \[
+            \begin{bmatrix} 
+            1 - c & -I' & 0 & 0 & 0 \\ 
+            L_y & L_i & 0 & 0 & M/P^2 \\ 
+            0 & 0 & 1 & -N^{d'} & 0 \\ 
+            0 & 0 & 1 & -N^{s'} & 0 \\ 
+            1 & 0 & -F' & 0 & 0 
+            \end{bmatrix} 
+            \begin{bmatrix} 
+            dY^T \\ di \\ dN^T \\ d(P) \\ dP 
+            \end{bmatrix} 
+            = 
+            \begin{bmatrix} 
+            1 & I'_{\pi} & 0 & 0 \\ 
+            0 & 0 & 1/P & 0 \\ 
+            0 & 0 & 0 & 0 \\ 
+            0 & 0 & 0 & 0 \\
+            0 & 0 & 0 & 0
+            \end{bmatrix} 
+            \begin{bmatrix} 
+            dAD \\ d\pi \\ dM \\ dW 
+            \end{bmatrix}
+            \]
+        </div>
+        <p>Ecuaciones desarrolladas:</p>
+        <ol>
+            <li>$(1-c)dY^T - I' di = dAD + I'_{\pi} d\pi$</li>
+            <li>$L_y dY^T + L_i di + \frac{M}{P^2} dP = \frac{1}{P} dM$</li>
+            <li>$dN^T - N^{d'} d(P) = 0$</li>
+            <li>$dN^T - N^{s'} d(P) = 0$</li>
+            <li>$dY^T - F' dN^T = 0$</li>
+        </ol>
+        <p><em>Observación:</em> Las ecuaciones (3) y (4) implican que $N^{d'} d(P) = N^{s'} d(P)$, por lo que el mercado laboral se vacía.</p>
+        
+        <h3>2. Cálculo del determinante $\Delta_B$ (paso a paso)</h3>
+        <p>Llamemos $A_B$ a la matriz de $5 \times 5$.</p>
+        
+        <div class="step">
+            <strong>Paso 1:</strong> Restamos la fila 3 de la fila 4. Esta operación no altera el determinante.
+            \[
+            R_4 \leftarrow R_4 - R_3 = [0,\; 0,\; 0,\; N^{d'} - N^{s'},\; 0]
+            \]
+            La matriz queda:
+            \[
+            \begin{bmatrix}
+            a & b & 0 & 0 & 0 \\
+            g & h & 0 & 0 & j \\
+            0 & 0 & 1 & -N^{d'} & 0 \\
+            0 & 0 & 0 & N^{d'} - N^{s'} & 0 \\
+            1 & 0 & -F' & 0 & 0
+            \end{bmatrix}
+            \]
+        </div>
+        
+        <div class="step">
+            <strong>Paso 2:</strong> Expandimos por la fila 4. El único elemento no nulo está en la columna 4 (valor $N^{d'} - N^{s'}$). El signo del cofactor para $(4,4)$ es $+$.
+            \[
+            \Delta_B = (N^{d'} - N^{s'}) \cdot \det(M_{44})
+            \]
+            donde $M_{44}$ se obtiene eliminando fila 4 y columna 4.
+        </div>
+        
+        <div class="step">
+            <strong>Paso 3:</strong> Construimos $M_{44}$ (eliminamos columna 4, que era la variable $d(P)$):
+            \[
+            M_{44} = \begin{bmatrix}
+            a & b & 0 & 0 \\
+            g & h & 0 & j \\
+            0 & 0 & 1 & 0 \\
+            1 & 0 & -F' & 0
+            \end{bmatrix}
+            \]
+            (Las columnas ahora son: $dY^T, di, dN^T, dP$).
+        </div>
+        
+        <div class="step">
+            <strong>Paso 4:</strong> Expandimos $M_{44}$ por la fila 3 (que es $[0, 0, 1, 0]$). El elemento no nulo está en columna 3, signo $+$.
+            \[
+            \det(M_{44}) = 1 \cdot \det\left( \begin{bmatrix} a & b & 0 \\ g & h & j \\ 1 & 0 & 0 \end{bmatrix} \right)
+            \]
+            Calculamos el determinante de la matriz $3 \times 3$ expandiendo por la fila 3 ($[1,0,0]$):
+            \[
+            \det\left( \begin{bmatrix} a & b & 0 \\ g & h & j \\ 1 & 0 & 0 \end{bmatrix} \right) = 1 \cdot \det\left( \begin{bmatrix} b & 0 \\ h & j \end{bmatrix} \right) = b \cdot j - 0 \cdot h = b j.
+            \]
+            Por tanto, $\det(M_{44}) = b j = (-I') \cdot \frac{M}{P^2} = - I' \frac{M}{P^2}$.
+        </div>
+        
+        <div class="step">
+            <strong>Paso 5:</strong> Sustituimos en $\Delta_B$:
+            \[
+            \Delta_B = (N^{d'} - N^{s'}) \cdot \left( - I' \frac{M}{P^2} \right)
+            \]
+            \[
+            \boxed{\Delta_B = - \frac{M}{P^2} I' (N^{d'} - N^{s'})}
+            \]
+            <p style="margin-top: 5px;">✅ Coincide exactamente con el determinante proporcionado para el Modelo B.</p>
+        </div>
+        
+        <!-- ============================================================ -->
+        <!--              INTERPRETACIÓN Y POSIBLES RESPUESTAS             -->
+        <!-- ============================================================ -->
+        <h2>🧠 Interpretación económica y posibles respuestas</h2>
+        
+        <h3>🔹 Modelo A (Corto plazo)</h3>
+        <ul>
+            <li><strong>Estructura:</strong> El empleo está determinado por la demanda de trabajo (ecuación 3). El salario nominal $W$ es exógeno (rigidez nominal).</li>
+            <li><strong>Determinante:</strong> $\Delta_A$ incluye explícitamente $W$ (el salario nominal). Su signo suele ser positivo bajo condiciones estándar ($I'<0,\; L_i<0,\; N^{d'}<0,\; F'>0$).</li>
+            <li><strong>Shocks relevantes:</strong> 
+                <ul>
+                    <li>Un cambio en el salario nominal ($dW$) afecta directamente el equilibrio (aparece en el lado derecho).</li>
+                    <li>Política fiscal ($dAD$), política monetaria ($dM$) y expectativas de inflación ($d\pi$) también tienen efectos reales.</li>
+                </ul>
+            </li>
+            <li><strong>¿Cuándo usarlo?</strong> Si la pregunta involucra <strong>rigideces nominales, efectos de corto plazo o shocks salariales</strong>.</li>
+        </ul>
+        
+        <h3>🔸 Modelo B (Largo plazo)</h3>
+        <ul>
+            <li><strong>Estructura:</strong> El mercado laboral se vacía (ecuaciones 3 y 4), determinando el empleo de pleno empleo. La variable $d(P)$ ajusta para equilibrar oferta y demanda de trabajo.</li>
+            <li><strong>Determinante:</strong> $\Delta_B$ no depende de $W$. Para la estabilidad se requiere $\Delta_B > 0$. Dado que $M/P^2 > 0$ y $I' < 0$, necesitamos que $N^{s'} > N^{d'}$ (la oferta de trabajo responde más que la demanda).</li>
+            <li><strong>Shocks relevantes:</strong> 
+                <ul>
+                    <li>El salario nominal $W$ <strong>no aparece</strong> en el lado derecho. Por tanto, cambios en $W$ no afectan las variables reales (neutralidad del dinero y de los salarios nominales en el largo plazo).</li>
+                    <li>La política monetaria ($dM$) solo afecta al nivel de precios $dP$, no al producto ni al empleo.</li>
+                </ul>
+            </li>
+            <li><strong>¿Cuándo usarlo?</strong> Si la pregunta aborda <strong>el largo plazo, pleno empleo, neutralidad del dinero, o estabilidad del mercado laboral</strong>.</li>
+        </ul>
+        
+        <h3>📌 Posibles respuestas ante preguntas típicas</h3>
+        <div class="respuesta-box">
+            <strong>❓ Pregunta: "¿Cuál es el efecto de un aumento en el salario nominal ($dW$) sobre el empleo?"</strong><br>
+            <em>Respuesta:</em> Se debe utilizar el <strong>Modelo A</strong>, ya que $dW$ aparece en el lado derecho. En el Modelo B, $dW$ no tiene efecto.
+        </div>
+        <div class="respuesta-box">
+            <strong>❓ Pregunta: "¿Cómo afecta un aumento en la oferta monetaria ($dM$) al producto en el largo plazo?"</strong><br>
+            <em>Respuesta:</em> Se debe utilizar el <strong>Modelo B</strong>. Dado que $dM$ solo afecta a $dP$ (a través de la ecuación 2) y el mercado laboral se vacía, el producto $dY^T$ no cambia (neutralidad del dinero).
+        </div>
+        <div class="respuesta-box">
+            <strong>❓ Pregunta: "¿Cuál es la condición de estabilidad en el mercado laboral?"</strong><br>
+            <em>Respuesta:</em> Se obtiene del <strong>Modelo B</strong>. Requerimos $\Delta_B > 0$, lo que implica $-I'(N^{d'} - N^{s'}) > 0$. Como $I'<0$, necesitamos que $N^{s'} > N^{d'}$ (la pendiente de la oferta de trabajo debe ser mayor que la de la demanda en valor absoluto).
+        </div>
+        <div class="respuesta-box">
+            <strong>❓ Pregunta: "¿Qué modelo captura mejor una economía con desempleo involuntario?"</strong><br>
+            <em>Respuesta:</em> El <strong>Modelo A</strong>, porque el empleo está determinado por la demanda (ecuación 3) y el salario nominal es rígido, lo que permite desviaciones del pleno empleo.
+        </div>
+        
+        <div style="background-color: #e2e3e5; padding: 15px; border-radius: 8px; margin-top: 25px;">
+            <h4 style="margin-top: 0;">📋 Resumen comparativo</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Modelo A</th>
+                        <th>Modelo B</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Horizonte</td><td>Corto plazo</td><td>Largo plazo</td></tr>
+                    <tr><td>Salarios</td><td>Rígidos ($W$ exógeno)</td><td>Flexibles (mercado laboral se vacía)</td></tr>
+                    <tr><td>Empleo</td><td>Demandado ($N^T$)</td><td>Determinado por oferta/demanda</td></tr>
+                    <tr><td>Variable clave de ajuste</td><td>$dN^T$</td><td>$d(P)$ (precio que vacía el mercado laboral)</td></tr>
+                    <tr><td>Determinante</td><td>Depende de $W$</td><td>Independiente de $W$</td></tr>
+                    <tr><td>Efecto de $dW$</td><td>Relevante</td><td>Neutral (no afecta)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <footer>
+            <p>Análisis realizado a partir de los modelos proporcionados. Verificación paso a paso de los determinantes. 📐</p>
+        </footer>
+    </div>
+</body>
+</html>
